@@ -1,0 +1,175 @@
+:root {
+  --bg: #0c1020;
+  --surface: #171d33;
+  --text: #eceef7;
+  --muted: #a7aec7;
+  --light: #ffd166;
+  --border: #323a58;
+  --correct: #6fd08c;
+  --wrong: #ff8a80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.25;
+  color: var(--light);
+}
+
+.lead {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+figure {
+  margin: 0;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  border-radius: 8px;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+a {
+  color: inherit;
+}
+
+.night {
+  fill: #222e63;
+  mix-blend-mode: multiply;
+}
+
+.light {
+  fill: var(--light);
+  opacity: 0.85;
+  transition: opacity 0.6s;
+}
+
+.light.off {
+  opacity: 0;
+}
+
+.game p {
+  margin: 0 0 1rem;
+}
+
+.mistakes {
+  font-size: 1.5rem;
+}
+
+.mistakes strong {
+  color: var(--wrong);
+}
+
+.word {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(1.1rem, 2.6vw, 1.75rem);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+button {
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  border-color: var(--light);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.keyboard .correct {
+  color: #000;
+  background-color: var(--correct);
+}
+
+.keyboard .wrong {
+  color: var(--wrong);
+  text-decoration: line-through;
+}
+
+.new-game {
+  padding: 0.6rem 1.25rem;
+  color: #000;
+  background-color: var(--light);
+  border: none;
+}
+
+dialog {
+  width: min(90vw, 360px);
+  padding: 2rem;
+  text-align: center;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--light);
+  border-radius: 8px;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  svg {
+    max-height: 45vh;
+  }
+}
